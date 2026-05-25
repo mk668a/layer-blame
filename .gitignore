@@ -1,0 +1,14 @@
+# Binaries
+/layer-blame
+/dist/
+*.test
+
+# Local image tarballs used for smoke testing
+*.tar
+
+# Local-only dev handoff docs (never publish)
+PLAN.md
+CLAUDE.md
+
+# OS / editor
+.DS_Store
