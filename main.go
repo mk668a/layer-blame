@@ -14,6 +14,13 @@ import (
 	"github.com/mk668a/layer-blame/internal/render"
 )
 
+// Build metadata, overridden at release time via -ldflags (goreleaser sets these).
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
+)
+
 const usageText = `layer-blame — git blame for Docker image layers.
 
 Attributes each layer's byte growth to the apk/dpkg package responsible,
@@ -31,11 +38,17 @@ Flags:
 func main() {
 	top := flag.Int("top", 5, "show the top N contributors per layer")
 	noColor := flag.Bool("no-color", false, "disable ANSI color output")
+	showVersion := flag.Bool("version", false, "print version information and exit")
 	flag.Usage = func() {
 		fmt.Fprint(os.Stderr, usageText)
 		flag.PrintDefaults()
 	}
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Printf("layer-blame %s (commit %s, built %s)\n", version, commit, date)
+		return
+	}
 
 	if flag.NArg() != 1 {
 		flag.Usage()

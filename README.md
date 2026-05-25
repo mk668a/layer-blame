@@ -39,11 +39,23 @@ package" — for the long-standing demand this fills.)
 
 ## Install
 
+**Prebuilt binary** (Linux / macOS / Windows, amd64 + arm64) — grab the archive
+for your platform from the [latest release](https://github.com/mk668a/layer-blame/releases/latest):
+
+```sh
+# example: Linux amd64
+curl -sSfL https://github.com/mk668a/layer-blame/releases/latest/download/layer-blame_<version>_linux_amd64.tar.gz \
+  | tar -xz layer-blame
+./layer-blame --version
+```
+
+**With Go:**
+
 ```sh
 go install github.com/mk668a/layer-blame@latest
 ```
 
-Or build from source:
+**From source:**
 
 ```sh
 git clone https://github.com/mk668a/layer-blame
@@ -51,8 +63,7 @@ cd layer-blame
 go build -o layer-blame .
 ```
 
-> **npm/Homebrew not published yet** — use `go install` or build from source.
-> Cross-compiled release binaries will follow.
+> **npm/Homebrew not published yet** — use a release binary, `go install`, or build from source.
 
 ## Usage
 
@@ -65,6 +76,7 @@ layer-blame [flags] image.tar
 |------|---------|---------|
 | `--top N` | 5 | Show the top N contributors per layer |
 | `--no-color` | false | Disable ANSI color (also honors `NO_COLOR` and non-TTY output) |
+| `--version` | false | Print version, commit, and build date, then exit |
 
 ### Real-world example: where do Python's 137 MB go?
 
